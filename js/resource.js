@@ -1,7 +1,8 @@
 class resources {
     constructor() {
       this.toLoad = {
-        bg: '../assests/bg.png',
+        purple: '../assests/purple.png',
+        green: '../assests/green.png'
       }
       
       this.images = {};
