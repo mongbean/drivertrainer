@@ -51,8 +51,8 @@ function drawMotif(motif, ctx) {
 }
 function numPattern(seq, shift, motif){
     let count = 0;
-    for (var i = shift; i<9; i++){
-        if (seq[i] == motif[i-shift]){
+    for (var i = 0; i<9-shift; i++){
+        if (seq[i] == motif[i+shift]){
             count += 1;
         }
     }
