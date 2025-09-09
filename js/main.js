@@ -1,21 +1,22 @@
 //0 = purple, 1 = green
-import { resources } from "../Resource.js";
+import { resources } from "../Resources.js";
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
-ctx.drawImage(resources.purple, 0, 0);
+ctx.font = '48px serif';
 function randomRamp() {
     const seq = [];
     for (var i = 0; i<9; i++){
-        a = Math.floor(Math.random() * 3);
+        let a = Math.floor(Math.random() * 3);
         if (a < 2){
             seq.push(0);
         }else{
             seq.push(1);
         }
     }
+    return seq;
 }
 function randomMotif() {
-    a = Math.floor(Math.random() * 3);
+    let a = Math.floor(Math.random() * 3);
     if (a == 0){
         return [1,0,0,1,0,0,1,0,0];
     }else if (a == 1){
@@ -25,13 +26,28 @@ function randomMotif() {
     }
 }
 function drawRamp(seq, ctx) {
-    for (var i = 0; i<9; i++){
+    for (let i = 0; i<9; i++){
         if (seq[i] == 0){
-            ctx.drawImage(resources.purple, i*100, i*50);
+            if (!resources.images.purple.isLoaded){
+                console.log("purple image not loaded yet");
+            }
+            ctx.drawImage(resources.images.purple.image, i*80, i*40+150, 70, 70);
         }else{
-            ctx.drawImage(resources.green, i*100, i*50);
+            if (!resources.images.green.isLoaded){
+                console.log("green image not loaded yet");
+            }
+            ctx.drawImage(resources.images.green.image, i*80, i*40+150, 70, 70);
         }
     }   
+}
+function drawMotif(motif, ctx) {
+    for (let i = 0; i<3; i++){
+        if (motif[i] == 0){
+            ctx.drawImage(resources.images.purple.image, i*80, 0, 70, 70);
+        }else{
+            ctx.drawImage(resources.images.green.image, i*80, 0, 70, 70);
+        } 
+    }
 }
 function numPattern(seq, shift, motif){
     let count = 0;
@@ -54,10 +70,15 @@ function maxPattern(seq, motif){
     }
     return maxShift;
 }
+while (!resources.images.purple.isLoaded || !resources.images.green.isLoaded){
+    console.log("waiting for images to load");
+    await new Promise(resolve => setTimeout(resolve, 50));
+}
 while (true){
     let seq = randomRamp();
     let motif = randomMotif();
     drawRamp(seq, ctx)
+    drawMotif(motif, ctx);
     let maxShift = maxPattern(seq, motif);
     let shift = -1;
     var start = Date.now();
@@ -75,13 +96,15 @@ while (true){
         });
         if (shift !== maxShift) {
             wrong += 1;
+            
             ctx.fillText("Wrong", 1000, 500);
             setTimeout(() => {
-                ctx.clearRect(1000, 500, 50, 50);
-            }, 2000);
+                ctx.clearRect(1000, 460, 500, 500);
+            }, 500);
         }
     }
-    const time = Math.floor((Date.now() - start)/1000);
-    ctx.fillText("Correct after " + time + " and " + wrong + " wrong guesses", 1000, 500);
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const time = Math.floor((Date.now() - start)/10)/100;
+    ctx.fillText("Correct after " + time + " seconds and " + wrong + " wrong guesses", 300, 200);
+    await new Promise(resolve => setTimeout(resolve, 3000));
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 }

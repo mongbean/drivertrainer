@@ -1,8 +1,8 @@
-class resources {
+class Resources {
     constructor() {
       this.toLoad = {
-        purple: '../assests/purple.png',
-        green: '../assests/green.png'
+        purple: 'assests/purple.png',
+        green: 'assests/green.png'
       }
       
       this.images = {};
@@ -22,4 +22,4 @@ class resources {
     }
 }
   
-export const resources = new resources();
+export const resources = new Resources();
