@@ -1,20 +1,20 @@
 body {
-    background-color: orange;
+    background-color: rgb(172, 116, 13);
     margin: 0;
     padding: 0;
 }
 
-h2 {
+h1 {
     color: #c0bdb3;
-    text-align: left;
+    text-align: center;
     font-size: 40px;
-    font-family: afacad-semi;
+    font-family:'Courier New', Courier, monospace;
     margin-left: 30px;
     margin-bottom:0px;
 }
 
 p {
-    font-family: barlow;
+    font-family: 'Courier New', Courier, monospace;
     font-size: 20px;
     margin:0px;
     padding:20px;
