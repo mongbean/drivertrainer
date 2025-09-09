@@ -104,7 +104,7 @@ while (true){
         }
     }
     const time = Math.floor((Date.now() - start)/10)/100;
-    ctx.fillText("Correct after " + time + " seconds and " + wrong + " wrong guesses", 300, 200);
+    ctx.fillText("Correct after " + time + " seconds and " + wrong + " wrong guesses", 200, 200);
     await new Promise(resolve => setTimeout(resolve, 3000));
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
